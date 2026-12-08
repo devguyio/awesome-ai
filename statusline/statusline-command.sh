@@ -45,6 +45,28 @@ WHITE='\033[38;5;255m'
 # Separator
 SEP="${DIM}${PURPLE} │ ${RST}"
 
+# ── Line 0: API override banner (only when the session is NOT on the plain subscription login) ──
+
+ALERT='\033[1;38;5;231;48;5;196m'   # bold white on red
+ALERT_URL='\033[1;38;5;16;48;5;226m' # bold black on yellow
+banner=""
+if [ -n "$ANTHROPIC_API_KEY" ]; then
+    banner="${banner}${ALERT} 🔑 ANTHROPIC_API_KEY SET (…${ANTHROPIC_API_KEY: -4}) ${RST} "
+fi
+if [ -n "$ANTHROPIC_AUTH_TOKEN" ]; then
+    banner="${banner}${ALERT} 🔑 ANTHROPIC_AUTH_TOKEN SET (…${ANTHROPIC_AUTH_TOKEN: -4}) ${RST} "
+fi
+if [ -n "$ANTHROPIC_BASE_URL" ]; then
+    base_host="${ANTHROPIC_BASE_URL#*://}"
+    base_host="${base_host%%/*}"
+    banner="${banner}${ALERT_URL} 🌐 BASE URL → ${base_host} ${RST} "
+fi
+if [ -n "$CLAUDE_CODE_USE_BEDROCK" ]; then banner="${banner}${ALERT_URL} ☁️  BEDROCK ${RST} "; fi
+if [ -n "$CLAUDE_CODE_USE_VERTEX" ]; then banner="${banner}${ALERT_URL} ☁️  VERTEX ${RST} "; fi
+if [ -n "$banner" ]; then
+    printf '%b\n' "${ALERT} 🚨 EnmaaS SUBSCRIPTION ${RST} ${banner}"
+fi
+
 # ── Line 1: Model / Git / Directory ──
 
 model_str="${HOTPINK}${BOLD}✨${RST} ${CYAN}${BOLD}${model}${RST}"
